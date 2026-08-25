@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Buzón de Sugerencias</title>
+    <style>
+      :root {
+        --bg: #0B1220;
+        --panel: #121A2C;
+        --line: #24304A;
+        --text: #E8ECF4;
+        --text-dim: #9AA7C2;
+        --green: #4ADE80;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'Segoe UI', sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+        box-sizing: border-box;
+      }
+      .container {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 30px;
+        width: 100%;
+        max-width: 450px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      }
+      h1 {
+        margin-top: 0;
+        font-size: 24px;
+        text-align: center;
+        color: #FFF;
+        font-weight: 600;
+      }
+      label {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--text-dim);
+        font-size: 14px;
+      }
+      input, select, textarea {
+        width: 100%;
+        background: #080D18;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 12px;
+        color: var(--text);
+        box-sizing: border-box;
+        margin-bottom: 20px;
+        font-size: 15px;
+      }
+      input:focus, select:focus, textarea:focus {
+        outline: 2px solid var(--green);
+        border-color: transparent;
+      }
+      button {
+        width: 100%;
+        background: var(--green);
+        color: #0B1220;
+        border: none;
+        padding: 14px;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      button:hover {
+        background: #3ec973;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Buzón de Sugerencias</h1>
+      <form id="formulario">
+        <label>Nombre (opcional)</label>
+        <input type="text" name="nombre" placeholder="Nombre (opcional)" />
+        
+        <label>Categoría</label>
+        <select name="categoria">
+          <option value="Cafetería">Cafetería</option>
+          <option value="Biblioteca">Biblioteca</option>
+        </select>
+        
+        <label>Mensaje</label>
+        <textarea name="mensaje" placeholder="Escribe tu sugerencia aquí..." required rows="4"></textarea>
+        
+        <button type="submit">Enviar</button>
+      </form>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

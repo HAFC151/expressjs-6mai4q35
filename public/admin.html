@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de administración</title>
+  <style>
+    :root {
+      --bg: #0B1220;
+      --panel: #121A2C;
+      --line: #24304A;
+      --text: #E8ECF4;
+      --text-dim: #9AA7C2;
+      --blue: #6C8CFF;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', sans-serif;
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    h1 {
+      font-size: 28px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 15px;
+      margin-bottom: 30px;
+    }
+    .sugerencia {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--blue);
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .header-card {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+    .cat {
+      background: rgba(108,140,255,0.15);
+      color: var(--blue);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: bold;
+    }
+    .autor {
+      color: var(--text-dim);
+    }
+    .msg {
+      margin: 10px 0;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <h1>Sugerencias recibidas</h1>
+  <div id="lista"></div>
+
+  <script>
+    async function cargarSugerencias() {
+      const respuesta = await fetch('/api/sugerencias');
+      const sugerencias = await respuesta.json();
+      const contenedor = document.getElementById('lista');
+
+      sugerencias.forEach(s => {
+        const div = document.createElement('div');
+        div.className = 'sugerencia'; // Aplica el estilo de tarjeta a cada bloque
+        div.innerHTML = `
+          <div class="header-card">
+            <span class="cat">${s.categoria}</span>
+            <span class="autor">Por: <strong>${s.nombre || 'Anónimo'}</strong></span>
+          </div>
+          <p class="msg">${s.mensaje}</p>
+        `;
+        contenedor.appendChild(div);
+      });
+    }
+    cargarSugerencias();
+  </script>
+</body>
+</html>
